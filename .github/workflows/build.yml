@@ -15,6 +15,8 @@ jobs:
           npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           npx cap init "MGI, O JOGO!" com.mgi.ojogo --web-dir=www
           npx cap add android
+          mkdir -p assets && cp icon.png assets/icon.png
+          npx @capacitor/assets generate --android --iconBackgroundColor '#2a8434' --iconBackgroundColorDark '#2a8434'
           npx cap sync android
           sed -i 's/android:name=".MainActivity"/android:name=".MainActivity" android:screenOrientation="portrait"/' android/app/src/main/AndroidManifest.xml
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
